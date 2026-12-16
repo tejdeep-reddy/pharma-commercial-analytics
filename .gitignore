@@ -1,0 +1,9 @@
+raw/
+.venv/
+__pycache__/
+.DS_Store
+node_modules/
+*.log
+*.inspect.ndjson
+node_modules
+docs/INTERVIEW.md
