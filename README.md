@@ -7,6 +7,54 @@ Independent portfolio case by Tejdeep Reddy Gudise. No manufacturer or consultin
 
 **Recommendation** — Test the idea in a controlled pilot. Jardiance grew rapidly, yet Farxiga grew faster. A group of 432 prescribers warrants investigation, but the public data cannot tell us whether an additional visit would change prescribing. Historical payment records contributed little to forecast accuracy. Keep the field budget unchanged until a pilot measures the value of changing coverage.
 
+## Project Structure
+
+```text
+pharma-commercial-analytics/
+│
+├── data/
+│   └── panel.csv.gz           # Processed prescriber-year dataset
+│
+├── docs/
+│   ├── METHODS.md             # Statistical methodology and assumptions
+│   ├── cms.sha256             # CMS data integrity checksums
+│   └── partd.sha256           # Medicare Part D checksums
+│
+├── results/
+│   ├── market.csv             # Market share and prescription trends
+│   ├── segment.csv            # Prescriber segmentation
+│   ├── spec.csv               # Specialty-level analysis
+│   ├── models.csv             # Regression estimates
+│   ├── welch.csv              # Hypothesis testing results
+│   ├── validation.csv         # Cross-validation metrics
+│   ├── retention.csv          # Cohort retention analysis
+│   ├── registry.csv           # NPI registry matching results
+│   ├── allocation.csv         # Optimized resource allocation
+│   └── scenarios.csv          # Sensitivity and scenario analysis
+│
+├── acquire.py                 # Prescription and registry data acquisition
+├── payments.py                # CMS Open Payments data acquisition
+├── cohort.sql                 # SQL filtering and cohort construction
+├── registry.py                # Provider registry validation
+├── link.py                    # Dataset integration and preprocessing
+├── analyze.py                 # Statistical analysis and regression modelling
+├── optimize.py                # Constrained sales force optimization
+├── verify.py                  # Independent regression verification
+├── tests.py                   # Data quality and consistency checks
+├── dashboard.py               # Interactive dashboard generation
+├── tableau.py                 # Tableau workbook generation
+│
+├── Explore.html               # Interactive analytics dashboard
+├── Florida.twbx               # Tableau packaged workbook
+├── Capacity.xlsx              # Excel resource allocation scenario model
+├── Executive.pptx             # Executive presentation and recommendations
+│
+├── requirements.txt           # Python dependencies
+├── run.sh                     # End-to-end execution script
+├── .gitignore                 # Git exclusion rules
+└── README.md                  # Project overview and documentation
+```
+
 Start with [the six-slide briefing](Executive.pptx), download and open [the interactive dashboard](Explore.html) locally, or inspect [the statistical methods](docs/METHODS.md). The repository includes a [capacity calculator](Capacity.xlsx) and [Tableau workbook](Florida.twbx).
 
 ## 1. Growth masked a loss of competitive share
@@ -103,9 +151,3 @@ The Tableau package is an XML-validated draft. It has not been opened in Tableau
 ## Scope and reuse
 
 This is a historical, observational case study using a third-party Part D mirror and official CMS payment and registry files. No endorsement by CMS, ZS or a manufacturer is implied. Check upstream terms before redistributing source data. Use aggregate findings for portfolio discussion. Do not treat the panel as a contact list.
-
-### Understanding the Python check
-
-The last step runs `python verify.py`. It independently rebuilds the cohort and uses NumPy linear algebra to check the statsmodels estimate, HC3 confidence interval, p-value and sample size. A mismatch stops the run. This checks implementation accuracy, not causality.
-
-For later runs, open Terminal in this folder and run `source .venv/bin/activate` followed by `bash run.sh`. To inspect the dashboard, run `open Explore.html`.
